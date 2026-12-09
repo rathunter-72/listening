@@ -1,0 +1,210 @@
+{
+ "id": "el6_1_t01",
+ "book": "el6_1",
+ "test": 1,
+ "title": "초등영어듣기 6-1 도약편 · 1회",
+ "questions": [
+  {
+   "n": 1,
+   "q": "다음을 듣고, 그림에 알맞은 것을 고르시오.",
+   "kind": "listen",
+   "audio": "audio/t01_01.mp3",
+   "ans": 1,
+   "script": "① G: I like to ride a bike.\n② G: I like to read books.\n③ G: I like to cook dinner.\n④ G: I like to play the piano.",
+   "img": "img/t01_01.jpg"
+  },
+  {
+   "n": 2,
+   "q": "그림을 보고, 이어질 대답으로 알맞은 것을 고르시오.",
+   "kind": "listen",
+   "audio": "audio/t01_02.mp3",
+   "ans": 4,
+   "script": "B: What do you want to be in the future?\nG:\n① My father is a doctor.\n② I like painting pictures.\n③ I am a sixth-grade student.\n④ I want to be a famous artist.",
+   "img": "img/t01_02.jpg"
+  },
+  {
+   "n": 3,
+   "q": "대화를 듣고, 남자 어린이의 물건을 고르시오.",
+   "kind": "text",
+   "audio": "audio/t01_03.mp3",
+   "ans": 1,
+   "script": "W: Whose backpack is this?\nB: It’s mine.\nW: Is this your lunch box, too?\nB: No, it’s not mine.",
+   "opts": [
+    "배낭",
+    "도시락",
+    "우산",
+    "모자"
+   ]
+  },
+  {
+   "n": 4,
+   "q": "대화를 듣고, 두 어린이가 여름 방학에 할 일을 고르시오.",
+   "kind": "text",
+   "audio": "audio/t01_04.mp3",
+   "ans": 1,
+   "script": "G: What will you do this summer vacation?\nB: I will travel to Jeju Island with my family. How about you?\nG: I will take a tennis lesson at the sports center.\nB: That sounds great.",
+   "opts": [
+    "남자: 제주도 여행 · 여자: 테니스 강습",
+    "남자: 할머니댁 방문 · 여자: 테니스 강습",
+    "남자: 제주도 여행 · 여자: 바이올린 연습",
+    "남자: 할머니댁 방문 · 여자: 바이올린 연습"
+   ]
+  },
+  {
+   "n": 5,
+   "q": "대화를 듣고, 여자 어린이가 교실 대청소 시간에 하고 싶어 하는 일을 고르시오.",
+   "kind": "text",
+   "audio": "audio/t01_05.mp3",
+   "ans": 1,
+   "script": "G: Our classroom is so dirty. Let’s clean our classroom.\nB: What part do you want to do?\nG: I want to clean the windows. How about you?\nB: I want to throw the boxes away.",
+   "opts": [
+    "창문 닦기",
+    "상자 버리기",
+    "바닥 쓸기",
+    "책장 정리하기"
+   ]
+  },
+  {
+   "n": 6,
+   "q": "다음을 듣고, 그림과 내용이 일치하는 것을 고르시오.",
+   "kind": "pic",
+   "audio": "audio/t01_06.mp3",
+   "ans": 3,
+   "script": "① G: I met my friends at one o’clock.\n② G: We had lunch at one thirty.\n③ G: We watched a movie at two p.m.\n④ G: I got home around four thirty.",
+   "img": "img/t01_06.jpg"
+  },
+  {
+   "n": 7,
+   "q": "대화를 듣고, 지민이가 할 행동으로 알맞은 것을 고르시오.",
+   "kind": "pic",
+   "audio": "audio/t01_07.mp3",
+   "ans": 2,
+   "script": "W: Dinner is ready, Jimin. Please come to the table.\nB: Okay! I’m coming now.\nW: Turn off the light in your room before you come down.\nB: Okay, Mom.",
+   "img": "img/t01_07.jpg"
+  },
+  {
+   "n": 8,
+   "q": "다음을 듣고, 가장 자연스러운 대화를 고르시오.",
+   "kind": "listen",
+   "audio": "audio/t01_08.mp3",
+   "ans": 2,
+   "script": "① G: How much is this blue notebook on the shelf?\nB: I usually do my homework after dinner.\n② G: How much is this blue pen?\nB: It’s seven hundred won.\n③ G: How much are these scissors on the desk?\nB: I’m from China, but I live here now.\n④ G: How much are these pencils in the box?\nB: Today is Monday, not Tuesday."
+  },
+  {
+   "n": 9,
+   "q": "대화를 듣고, 남자 어린이가 방과 후에 하는 일을 고르시오.",
+   "kind": "text",
+   "audio": "audio/t01_09.mp3",
+   "ans": 3,
+   "script": "G: What do you do after school?\nB: I play basketball with my friends. Why don’t you come and join our game today?\nG: That sounds fun, but I have a piano lesson today.\nB: Okay, maybe next time.",
+   "opts": [
+    "야구하기",
+    "피아노 배우기",
+    "농구하기",
+    "태권도 배우기"
+   ]
+  },
+  {
+   "n": 10,
+   "q": "대화를 듣고, 남자 어린이가 좋아하는 일을 고르시오.",
+   "kind": "pic",
+   "audio": "audio/t01_10.mp3",
+   "ans": 2,
+   "script": "G: Wow, you run very fast!\nB: Thanks.\nG: How can you run so fast? Do you run every day?\nB: Yes. I run in the park every morning. Running makes me feel energetic.\nG: That’s awesome! I like painting because I can express my feelings. It gives me happiness.",
+   "img": "img/t01_10.jpg"
+  },
+  {
+   "n": 11,
+   "q": "그림을 보고, 가장 알맞은 대화를 고르시오.",
+   "kind": "listen",
+   "audio": "audio/t01_11.mp3",
+   "ans": 1,
+   "script": "① B: Let’s play soccer on the playground.\nG: That sounds fun!\n② B: What is your favorite color?\nG: I like blue because it makes me feel happy.\n③ B: What did you eat today?\nG: I ate a sandwich for lunch.\n④ B: Where is your mom?\nG: She is at home and making some cookies.",
+   "img": "img/t01_11.jpg"
+  },
+  {
+   "n": 12,
+   "q": "대화를 듣고, 유진이의 아빠가 지금 하고 있는 일을 고르시오.",
+   "kind": "pic",
+   "audio": "audio/t01_12.mp3",
+   "ans": 3,
+   "script": "G: Dad, can you play a board game with me now?\nM: I’m sorry, Yujin. I can’t play with you now. I’m fixing the broken chair.\nG: No problem. I’ll wait for you.",
+   "img": "img/t01_12.jpg"
+  },
+  {
+   "n": 13,
+   "q": "그림을 보고, 가장 알맞은 대화를 고르시오.",
+   "kind": "listen",
+   "audio": "audio/t01_13.mp3",
+   "ans": 4,
+   "script": "① W: Why were you late?\nB: I went to the nurse’s office.\n② W: Where is your classroom?\nB: It’s on the second floor.\n③ W: What did you do yesterday?\nB: I played soccer outside for two hours.\n④ W: Do you want some more?\nB: Yes, please. I’m so hungry.",
+   "img": "img/t01_13.jpg"
+  },
+  {
+   "n": 14,
+   "q": "대화를 듣고, 이어질 대답으로 알맞은 것을 고르시오.",
+   "kind": "listen",
+   "audio": "audio/t01_14.mp3",
+   "ans": 3,
+   "script": "M: Somi, do you have time now?\nG: Yes, I do. What’s up, Dad?\nM: Can you help me clean the room before Mom comes home?\nG:\n① I like eating sweet apples.\n② Yesterday was a really fun day.\n③ Sure, I can. Let’s start right away.\n④ It’s on the desk in your bedroom."
+  },
+  {
+   "n": 15,
+   "q": "대화를 듣고, 남자 어린이가 찾고 있는 장소는 어디인지 고르시오.",
+   "kind": "pic",
+   "audio": "audio/t01_15.mp3",
+   "ans": 1,
+   "script": "B: Excuse me, where is the library?\nG: Go straight and turn left.\nB: Go straight and turn left?\nG: Yes, it will be on your right. It’s next to the school.\nB: Thank you.",
+   "img": "img/t01_15.jpg"
+  },
+  {
+   "n": 16,
+   "q": "대화를 듣고, 여자 어린이의 할아버지를 고르시오.",
+   "kind": "pic",
+   "audio": "audio/t01_16.mp3",
+   "ans": 3,
+   "script": "G: Look over there. He is my grandfather.\nB: Really? What does he look like?\nG: He is tall, and he looks very kind.\nB: I see. Is he wearing glasses?\nG: Yes, he is wearing round glasses.",
+   "img": "img/t01_16.jpg"
+  },
+  {
+   "n": 17,
+   "q": "그림을 보고, 이어질 대답으로 가장 알맞은 것을 고르시오.",
+   "kind": "listen",
+   "audio": "audio/t01_17.mp3",
+   "ans": 3,
+   "script": "G: Can I open the window?\nB:\n① I open the door every day.\n② The window is blue and big.\n③ Yes, you can. It’s hot in here.\n④ I went home early yesterday.",
+   "img": "img/t01_17.jpg"
+  },
+  {
+   "n": 18,
+   "q": "대화를 듣고, 남자 어린이가 사려고 하는 물건을 고르시오.",
+   "kind": "pic",
+   "audio": "audio/t01_18.mp3",
+   "ans": 2,
+   "script": "W: Hello. How can I help you today?\nB: Hi. I really like this jacket. How much is it?\nW: You’re lucky. It’s on sale –it was 40,000 won, but now it’s 20,000 won.\nB: Great. I’ll take it.",
+   "img": "img/t01_18.jpg"
+  },
+  {
+   "n": 19,
+   "q": "대화를 듣고, 이어질 대답으로 알맞은 것을 고르시오.",
+   "kind": "listen",
+   "audio": "audio/t01_19.mp3",
+   "ans": 3,
+   "script": "G: What are you doing after school today?\nB: I’m going to the library after school to study for the test.\nG: Oh, I have to study for the test, too.\nB:\n① I couldn’t go there yesterday.\n② I have piano lessons tomorrow.\n③ Do you want to come with me?\n④ I’m playing soccer with my friends."
+  },
+  {
+   "n": 20,
+   "q": "다음을 듣고, 대화에서 언급한 장소와 물건을 바르게 짝지은 것을 고르시오.",
+   "kind": "text",
+   "audio": "audio/t01_20.mp3",
+   "ans": 2,
+   "script": "G: This is the music room.\nB: What’s in the music room?\nG: There is a piano in the corner. It’s very big.\nB: That’s cool. Is there anything else?\nG: There are many chairs for students, too.",
+   "opts": [
+    "과학실 – 의자",
+    "음악실 – 피아노",
+    "미술실 – 붓",
+    "보건실 – 침대"
+   ]
+  }
+ ]
+}
