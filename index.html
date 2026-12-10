@@ -82,6 +82,16 @@ td.num{text-align:end;white-space:nowrap}
 .modal{position:fixed;inset:0;background:rgba(10,12,24,.5);backdrop-filter:blur(3px);display:grid;place-items:center;padding:16px;z-index:9}
 .modal>div{background:var(--card);border-radius:22px;padding:24px;width:min(480px,100%);max-height:90vh;overflow:auto;box-shadow:var(--sh)}
 label.f{display:grid;gap:6px;margin:14px 0;font-size:15px;font-weight:500}
+.stage{display:flex;align-items:center;gap:14px;width:100%;text-align:start;padding:18px;border-radius:20px;border:0;background:var(--card);box-shadow:var(--sh);cursor:pointer}
+.stage .sn{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--panel);color:#fff;font:700 24px/1 Literata,serif}
+.stage.done .sn{background:var(--ok)}.stage b{display:block;font-size:18px}.stage .grow span{display:block;font-size:14px;color:var(--mute)}
+.dline{font:18px/2.3 Literata,Georgia,serif;margin:2px 0;overflow-wrap:anywhere}
+.dline .sp{font:700 14px/1 "Pretendard Variable",Pretendard,sans-serif;color:var(--mute);margin-right:4px}
+input.bl{font:600 17px/1.2 "Pretendard Variable",Pretendard,sans-serif;border:0;border-bottom:2px solid var(--ink);background:var(--soft);border-radius:6px 6px 0 0;padding:4px 6px;margin:0 2px;text-align:center;max-width:100%}
+input.bl:focus{outline:none;background:color-mix(in srgb,var(--red) 14%,var(--card));border-bottom-color:var(--red)}
+.ok-w{color:var(--ok);font-weight:700;border-bottom:2px solid var(--ok);padding:0 2px}
+.no-w{color:var(--red);font-weight:700;padding:0 2px}.no-w s{opacity:.75;font-weight:500;margin-right:4px}
+.no-w s:empty{display:none}
 @media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.dots{grid-template-columns:repeat(5,minmax(0,1fr))}table{font-size:14px}}
 @media(prefers-reduced-motion:no-preference){.qcard,.hero{animation:in .3s cubic-bezier(.2,.8,.2,1)}@keyframes in{from{transform:translateY(10px);opacity:0}}}
 </style>
@@ -105,7 +115,10 @@ const NUM=['①','②','③','④'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const DEF={pin:'1234',plays:2,pass:80};
+const DEF={pin:'1234',plays:2,pass:80,dplays:0};
+// 3단계: 1단계 = 시험지 문제 풀기, 2단계 = 1~10번 빈칸 딕테이션, 3단계 = 11~20번 빈칸 딕테이션
+const PARTS={1:[1,10],2:[11,20]};
+const dkey=(k,p)=>k+'~d'+p; // 딕테이션 기록 이름 (예: el6_1/t01~d1)
 // 학생 목록은 단어 앱과 같은 모양({id,name}) — 나중에 두 앱을 합칠 때 그대로 옮길 수 있어요. 듣기 기록은 학생.listen 에 들어가요.
 let S={students:[],cur:null,set:{...DEF},t:0};
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r));S.set=Object.assign({...DEF},S.set)}catch(e){}
@@ -115,7 +128,7 @@ function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}c
 (async()=>{try{if(!window.claude)return;const db=await claude.use('db');const user=await claude.use('user');if(!db||!user)return;
  const id=await user.id();if(!id)return;docRef=db.collection('data/users/'+id).doc('listen');
  const snap=await docRef.get();const v=snap&&snap.exists?snap.data():null;
- if(v&&v.json){const R=JSON.parse(v.json);if((R.t||0)>(S.t||0)){S=Object.assign(S,R);S.set=Object.assign({...DEF},S.set);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};if(!['test'].includes(view.name))route()}}else if(snap&&!(snap.metadata&&snap.metadata.fromCache))save()}catch(e){}})();
+ if(v&&v.json){const R=JSON.parse(v.json);if((R.t||0)>(S.t||0)){S=Object.assign(S,R);S.set=Object.assign({...DEF},S.set);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};if(!['test','dict'].includes(view.name))route()}}else if(snap&&!(snap.metadata&&snap.metadata.fromCache))save()}catch(e){}})();
 
 const cache={};
 async function loadTest(book,n){const k=book+'/t'+String(n).padStart(2,'0');if(cache[k])return cache[k];
@@ -150,7 +163,7 @@ let view={name:'home'};
 function go(v){stopAudio();view=v;route();window.scrollTo(0,0)}
 function route(){const s=stu();$('#who').textContent=s?s.name+' 학생':'';
  if(!s&&view.name!=='students')view={name:'students'};
- ({students,home,test,result,review}[view.name]||home)()}
+ ({students,home,stages,test,result,review,dict,dres}[view.name]||home)()}
 
 // ── 학생 선택
 function students(){app.innerHTML=`<h2>누가 시험을 보나요?</h2><p class="mute">내 이름을 눌러 주세요.</p>
@@ -162,11 +175,23 @@ function students(){app.innerHTML=`<h2>누가 시험을 보나요?</h2><p class=
 // ── 학생 홈: 교재별 회차
 function home(){const s=stu();
  app.innerHTML=`<h2>${esc(s.name)}의 듣기 시험</h2><p class="mute">풀고 싶은 회차를 눌러요. 문제마다 소리를 ${S.set.plays?S.set.plays+'번까지':'몇 번이든'} 들을 수 있어요.</p>
- ${BOOKS.map(b=>`<h3>${esc(b.name)}</h3><div class="tests">${Array.from({length:b.tests},(_,i)=>{const n=i+1,k=b.id+'/t'+String(n).padStart(2,'0'),rs=recs(s,k),on=b.ready.includes(n);const best=rs.length?Math.max(...rs.map(r=>r.score)):null;
-  return `<button class="tcard ${best!=null?'done':''}" data-b="${b.id}" data-n="${n}" ${on?'':'disabled'}><b>${n}회</b><span>${!on?'준비 중':best!=null?`최고 ${best}점 · ${rs.length}번 봄`:'아직 안 봄'}</span></button>`}).join('')}</div>`).join('')}
+ ${BOOKS.map(b=>`<h3>${esc(b.name)}</h3><div class="tests">${Array.from({length:b.tests},(_,i)=>{const n=i+1,k=b.id+'/t'+String(n).padStart(2,'0'),on=b.ready.includes(n);const dn=[k,dkey(k,1),dkey(k,2)].filter(x=>recs(s,x).length).length;
+  return `<button class="tcard ${dn===3?'done':''}" data-b="${b.id}" data-n="${n}" ${on?'':'disabled'}><b>${n}회</b><span>${!on?'준비 중':dn?`3단계 중 ${dn}단계 했어요`:'아직 안 봄'}</span></button>`}).join('')}</div>`).join('')}
  <div class="row" style="margin-top:22px"><button class="btn" id="sw">다른 사람</button></div>`;
- app.querySelectorAll('.tcard').forEach(c=>c.onclick=()=>go({name:'test',book:c.dataset.b,n:+c.dataset.n}));
+ app.querySelectorAll('.tcard').forEach(c=>c.onclick=()=>go({name:'stages',book:c.dataset.b,n:+c.dataset.n}));
  $('#sw').onclick=()=>{S.cur=null;save();go({name:'students'})}}
+
+// ── 회차 안: 3단계 고르기
+async function stages(){const s=stu();const T=await loadTest(view.book,view.n);const k=T.key;
+ const best=x=>{const rs=recs(s,x);return rs.length?Math.max(...rs.map(r=>r.score)):null};
+ const L=[{st:1,t:'시험지 문제 풀기',d:'1~20번 문제를 듣고 답을 골라요',k:k,go:{name:'test'}},
+  {st:2,t:'빈칸 받아쓰기 (1~10번)',d:'1~10번 대본을 듣고 빈칸에 단어를 써요',k:dkey(k,1),go:{name:'dict',part:1}},
+  {st:3,t:'빈칸 받아쓰기 (11~20번)',d:'11~20번 대본을 듣고 빈칸에 단어를 써요',k:dkey(k,2),go:{name:'dict',part:2}}];
+ app.innerHTML=`<section class="hero"><div class="bk">${esc(book(view.book).name)}</div><h2>${view.n}회 · 3단계로 공부해요</h2><div class="chips"><span class="chip">1단계 문제 풀기</span><span class="chip">2단계 1~10번 받아쓰기</span><span class="chip">3단계 11~20번 받아쓰기</span></div></section>
+ <div class="list" style="margin-top:16px">${L.map(x=>{const b=best(x.k),c=recs(s,x.k).length;return `<button class="stage ${b!=null?'done':''}" data-s="${x.st}"><span class="sn">${b!=null?'✓':x.st}</span><span class="grow"><b>${x.st}단계 · ${x.t}</b><span>${x.d}</span><span>${b!=null?`최고 ${b}점 · ${c}번 했어요`:'아직 안 했어요'}</span></span><span class="chev">›</span></button>`}).join('')}</div>
+ <div class="row" style="margin-top:22px"><button class="btn" id="bk">회차 목록</button></div>`;
+ app.querySelectorAll('.stage').forEach(b=>b.onclick=()=>go({...L[b.dataset.s-1].go,book:view.book,n:view.n}));
+ $('#bk').onclick=()=>go({name:'home'})}
 
 const topbar=(t,i,n)=>`<div class="prog"><span>${t}</span><span>${i} / ${n}</span></div><div class="bar"><i style="width:${(i/n*100).toFixed(1)}%"></i></div>`;
 const optLabels=q=>q.opts?q.opts:NUM.map(()=>'');
@@ -188,7 +213,7 @@ async function test(){const T=await loadTest(view.book,view.n);const qs=T.questi
   $('#pv').onclick=()=>{st.i--;draw();window.scrollTo(0,0)};
   if($('#nx'))$('#nx').onclick=()=>{st.i++;draw();window.scrollTo(0,0)};
   app.querySelectorAll('#sb').forEach(b=>b.onclick=submit);
-  $('#qt').onclick=()=>modal(`<h3 style="margin-top:0">시험을 그만할까요?</h3><p class="mute">지금까지 고른 답은 저장되지 않아요.</p><div class="row" style="margin-top:16px"><button class="btn red" id="y">그만하기</button><button class="btn" id="n">계속 풀기</button></div>`,()=>{$('#y').onclick=()=>{closeModal();go({name:'home'})};$('#n').onclick=closeModal})};
+  $('#qt').onclick=()=>modal(`<h3 style="margin-top:0">시험을 그만할까요?</h3><p class="mute">지금까지 고른 답은 저장되지 않아요.</p><div class="row" style="margin-top:16px"><button class="btn red" id="y">그만하기</button><button class="btn" id="n">계속 풀기</button></div>`,()=>{$('#y').onclick=()=>{closeModal();go({name:'stages',book:view.book,n:view.n})};$('#n').onclick=closeModal})};
  const submit=()=>{const left=st.ans.map((a,k)=>a?0:k+1).filter(Boolean);
   if(left.length)modal(`<h3 style="margin-top:0">아직 안 푼 문제가 있어요</h3><p>${left.join(', ')}번 (${left.length}문제)</p><p class="mute small">안 푼 문제는 틀린 것으로 계산돼요.</p><div class="row" style="margin-top:16px"><button class="btn main" id="n">돌아가서 풀기</button><button class="btn" id="y">그래도 제출</button></div>`,()=>{$('#n').onclick=()=>{closeModal();st.i=left[0]-1;draw()};$('#y').onclick=()=>{closeModal();finish()}});
   else finish()};
@@ -205,11 +230,11 @@ async function result(){const T=await loadTest(view.book,view.n);const {rec}=vie
  <div class="dots">${qs.map((q,k)=>`<button class="dot ${rec.ans[k]===q.ans?'o':'x'}" data-j="${k}">${q.n}</button>`).join('')}</div>
  ${rec.wrong.length?`<div class="row"><button class="btn red" id="rw">틀린 문제 다시 보기 (${rec.wrong.length})</button></div>`:''}
  <h3>성적표</h3><p class="mute small">아래 버튼을 누르면 성적표 글이 복사돼요. 카톡 등에 붙여 넣으세요.</p>${reportBox(report(stu(),T,rec))}
- <div class="row" style="margin-top:20px"><button class="btn" id="re">처음부터 다시 풀기</button><button class="btn main" id="bk">처음 화면</button></div>`;
- bindCopy();
+ <div class="row" style="margin-top:20px"><button class="btn" id="re">처음부터 다시 풀기</button><button class="btn" id="bk">단계 목록</button><span class="grow"></span><button class="btn main" id="nx2">2단계 받아쓰기로 →</button></div>`;
+ bindCopy();$('#nx2').onclick=()=>go({name:'dict',part:1,book:view.book,n:view.n});
  app.querySelectorAll('.dot').forEach(b=>b.onclick=()=>go({name:'review',book:view.book,n:view.n,rec,i:+b.dataset.j,only:null}));
  if($('#rw'))$('#rw').onclick=()=>go({name:'review',book:view.book,n:view.n,rec,i:rec.wrong[0]-1,only:rec.wrong});
- $('#re').onclick=()=>go({name:'test',book:view.book,n:view.n});$('#bk').onclick=()=>go({name:'home'})}
+ $('#re').onclick=()=>go({name:'test',book:view.book,n:view.n});$('#bk').onclick=()=>go({name:'stages',book:view.book,n:view.n})}
 
 // ── 다시 보기: 정답·내 답·대본
 async function review(){const T=await loadTest(view.book,view.n);const {rec}=view;const qs=T.questions;
@@ -226,6 +251,55 @@ async function review(){const T=await loadTest(view.book,view.n);const {rec}=vie
   $('#pv').onclick=()=>{p--;draw()};if($('#nx'))$('#nx').onclick=()=>{p++;draw()};$('#bk').onclick=()=>go({name:'result',book:view.book,n:view.n,rec})};
  draw()}
 
+// ── 빈칸 받아쓰기(딕테이션): 대본의 [단어] 가 빈칸이 돼요
+const norm=w=>String(w||'').toLowerCase().replace(/[^a-z0-9]/g,''); // 대소문자·마침표·따옴표(’) 차이는 봐줘요
+const blanks=q=>[...(q.dict||'').matchAll(/\[([^\]]+)\]/g)].map(m=>m[1]);
+function dictHTML(q,fill){let i=0; // fill(i,word) → 빈칸 i 자리에 넣을 HTML
+ return esc(q.dict||'').split('\n').map(l=>{l=l.replace(/\[([^\]]+)\]/g,(_,w)=>fill(i++,w));
+  l=l.replace(/^((?:[①②③④]\s*)?)([A-Z]):/,'$1<span class="sp">$2:</span>');return `<div class="dline">${l||'&nbsp;'}</div>`}).join('')}
+const dqs=(T,p)=>T.questions.filter(q=>q.n>=PARTS[p][0]&&q.n<=PARTS[p][1]&&q.dict);
+async function dict(){const T=await loadTest(view.book,view.n);const p=view.part;const qs=dqs(T,p);const N=qs.length;const st=p+1;
+ const ds={i:0,vals:qs.map(q=>blanks(q).map(()=>'')),cnt:qs.map(()=>({n:0}))};
+ const filled=k=>ds.vals[k].some(v=>v.trim());
+ const draw=()=>{stopAudio();const q=qs[ds.i];const done=qs.filter((_,k)=>filled(k)).length;
+  app.innerHTML=`${topbar(`${st}단계 · ${PARTS[p][0]}~${PARTS[p][1]}번 빈칸 받아쓰기`,done,N)}
+  <div class="qcard"><div class="row"><span class="qn">${q.n}</span><span class="mute small grow">소리를 듣고 빈칸에 들어갈 영어 단어를 써요</span></div>
+  <div id="pl" style="margin:12px 0 16px"></div>${dictHTML(q,(i,w)=>`<input class="bl" data-b="${i}" size="${Math.max(4,[...w].length+1)}" value="${esc(ds.vals[ds.i][i])}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-label="빈칸 ${i+1}">`)}</div>
+  <div class="row"><button class="btn" id="pv" ${ds.i?'':'disabled'}>이전</button><span class="grow"></span>${ds.i<N-1?'<button class="btn main" id="nx">다음 문제</button>':'<button class="btn red" id="sb">채점하기</button>'}</div>
+  <div class="dots">${qs.map((x,k)=>`<button class="dot ${filled(k)?'a':''} ${k===ds.i?'cur':''}" data-j="${k}" aria-label="${x.n}번으로">${x.n}</button>`).join('')}</div>
+  <div class="row"><button class="btn ghost" id="qt">그만하기</button>${ds.i<N-1?'<span class="grow"></span><button class="btn red" id="sb">채점하기</button>':''}</div>`;
+  $('#pl').append(player(T.base+q.audio,ds.cnt[ds.i],+S.set.dplays||0));
+  const ins=[...app.querySelectorAll('input.bl')];
+  ins.forEach((b,j)=>{b.oninput=()=>{ds.vals[ds.i][+b.dataset.b]=b.value;const d=app.querySelector(`.dot[data-j="${ds.i}"]`);d&&d.classList.toggle('a',filled(ds.i))};
+   b.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(ins[j+1])ins[j+1].focus();else if($('#nx'))$('#nx').click()}}});
+  const move=i=>{ds.i=i;draw();window.scrollTo(0,0)};
+  app.querySelectorAll('.dot').forEach(b=>b.onclick=()=>move(+b.dataset.j));
+  $('#pv').onclick=()=>move(ds.i-1);if($('#nx'))$('#nx').onclick=()=>move(ds.i+1);
+  app.querySelectorAll('#sb').forEach(b=>b.onclick=submit);
+  $('#qt').onclick=()=>modal(`<h3 style="margin-top:0">받아쓰기를 그만할까요?</h3><p class="mute">지금까지 쓴 답은 저장되지 않아요.</p><div class="row" style="margin-top:16px"><button class="btn red" id="y">그만하기</button><button class="btn" id="n">계속 하기</button></div>`,()=>{$('#y').onclick=()=>{closeModal();go({name:'stages',book:view.book,n:view.n})};$('#n').onclick=closeModal})};
+ const submit=()=>{const left=qs.map((q,k)=>ds.vals[k].some(v=>!v.trim())?q.n:0).filter(Boolean);
+  if(left.length)modal(`<h3 style="margin-top:0">아직 빈칸이 남아 있어요</h3><p>${left.join(', ')}번</p><p class="mute small">비어 있는 칸은 틀린 것으로 계산돼요.</p><div class="row" style="margin-top:16px"><button class="btn main" id="n">돌아가서 쓰기</button><button class="btn" id="y">그래도 채점</button></div>`,()=>{$('#n').onclick=()=>{closeModal();ds.i=qs.findIndex(q=>q.n===left[0]);draw()};$('#y').onclick=()=>{closeModal();finish()}});
+  else finish()};
+ const finish=()=>{const s=stu();let ok=0,n=0;const wrong=[];
+  qs.forEach((q,k)=>{let all=true;blanks(q).forEach((w,i)=>{n++;if(norm(ds.vals[k][i])===norm(w))ok++;else all=false});if(!all)wrong.push(q.n)});
+  const rec={date:today(),score:n?Math.round(ok/n*100):0,ok,n,vals:ds.vals.map(v=>v.slice()),wrong};
+  s.listen=s.listen||{};(s.listen[dkey(T.key,p)]=s.listen[dkey(T.key,p)]||[]).push(rec);save();go({name:'dres',book:view.book,n:view.n,part:p,rec})};
+ draw()}
+
+// ── 받아쓰기 결과: 맞은 칸 초록, 틀린 칸은 내 답(줄 긋기) + 정답
+async function dres(){const T=await loadTest(view.book,view.n);const {rec,part:p}=view;const qs=dqs(T,p);const st=p+1;const pass=rec.score>=S.set.pass;
+ app.innerHTML=`<section class="hero"><div class="bk">${esc(T.title)} · ${st}단계 받아쓰기 · ${esc(rec.date)}</div><div class="score" style="margin-top:8px">${rec.score}점</div>
+ <h2>${rec.ok===rec.n?'빈칸을 모두 맞혔어요!':pass?'잘했어요!':'틀린 단어를 다시 들어 봐요'}</h2><div class="chips"><span class="chip">빈칸 ${rec.n}개 중 ${rec.ok}개 정답</span><span class="chip">${S.set.pass}점 이상 통과 · ${pass?'통과':'다시 하기'}</span></div></section>
+ <h3>문제별 결과</h3><p class="mute small">초록 = 맞은 단어, 빨강 = 정답 (줄 그은 것은 내가 쓴 답). 소리를 다시 들어 보세요.</p>
+ ${qs.map((q,k)=>`<div class="qcard" id="q${q.n}"><div class="row"><span class="qn">${q.n}</span><span class="grow"></span><span class="tag ${rec.wrong.includes(q.n)?'x':'o'}">${rec.wrong.includes(q.n)?'틀린 칸 있음':'모두 맞음'}</span></div>
+  <div class="pl" data-k="${k}" style="margin:12px 0 14px"></div>${dictHTML(q,(i,w)=>{const my=(rec.vals[k]||[])[i]||'';return norm(my)===norm(w)?`<span class="ok-w">${esc(w)}</span>`:`<span class="no-w"><s>${esc(my)}</s>${esc(w)}</span>`})}</div>`).join('')}
+ <h3>성적표</h3><p class="mute small">아래 버튼을 누르면 성적표 글이 복사돼요.</p>${reportBox(`[렉시콘 영어 듣기 성적표]\n이름: ${stu().name}\n시험: ${T.title} · ${st}단계 빈칸 받아쓰기(${PARTS[p][0]}~${PARTS[p][1]}번)\n날짜: ${rec.date}\n점수: ${rec.score}점 (빈칸 ${rec.n}개 중 ${rec.ok}개 정답) · ${pass?'통과':'다시 하기'}`+(rec.wrong.length?`\n틀린 칸이 있는 문제: ${rec.wrong.join(', ')}번`:''))}
+ <div class="row" style="margin-top:20px"><button class="btn" id="re">다시 하기</button><button class="btn" id="bk">단계 목록</button><span class="grow"></span>${p===1?'<button class="btn main" id="nx3">3단계 받아쓰기로 →</button>':'<button class="btn main" id="hm">처음 화면</button>'}</div>`;
+ bindCopy();
+ app.querySelectorAll('.pl').forEach(el=>el.append(player(T.base+qs[+el.dataset.k].audio,{n:0},0)));
+ $('#re').onclick=()=>go({name:'dict',book:view.book,n:view.n,part:p});$('#bk').onclick=()=>go({name:'stages',book:view.book,n:view.n});
+ if($('#nx3'))$('#nx3').onclick=()=>go({name:'dict',book:view.book,n:view.n,part:2});if($('#hm'))$('#hm').onclick=()=>go({name:'home'})}
+
 // ── 성적표
 function report(s,T,r){const qs=T.questions;return `[렉시콘 영어 듣기 성적표]\n이름: ${s.name}\n시험: ${T.title}\n날짜: ${r.date}\n점수: ${r.score}점 (${r.n}문제 중 ${r.ok}개 정답) · ${r.score>=S.set.pass?'통과':'다시 보기'}`+(r.wrong.length?`\n틀린 문제: ${r.wrong.join(', ')}번`:'')}
 const reportBox=t=>`<textarea class="t rep" readonly rows="${Math.min(10,t.split('\n').length+1)}" style="width:100%;font-size:15px;line-height:1.5;resize:vertical">${esc(t)}</textarea><div class="row" style="margin-top:8px"><button class="btn main" data-copy>성적표 복사</button><span class="fb good" data-msg></span></div>`;
@@ -239,17 +313,18 @@ function closeModal(){$('#modal').innerHTML=''}
 $('#teach').onclick=()=>modal(`<h3 style="margin-top:0">선생님 메뉴</h3><form id="pf"><label class="f">비밀번호 (처음에는 1234)<input class="t" id="pw" type="password" inputmode="numeric"></label><div class="fb bad" id="pe"></div><button class="btn main">열기</button></form>`,()=>{
  $('#pw').focus();$('#pf').onsubmit=e=>{e.preventDefault();if($('#pw').value===S.set.pin)teacher();else $('#pe').textContent='비밀번호가 달라요'}});
 function teacher(){const t=S.set;const rows=[];
- for(const s of S.students)for(const k in (s.listen||{}))for(const r of s.listen[k]){const [b,n]=k.split('/t');rows.push({name:s.name,t:(book(b)?book(b).name.replace('초등영어듣기 15회 ',''):b)+' '+(+n)+'회',r})}
+ for(const s of S.students)for(const k in (s.listen||{}))for(const r of s.listen[k]){const [kk,d]=k.split('~d');const [b,n]=kk.split('/t');rows.push({name:s.name,t:(book(b)?book(b).name.replace('초등영어듣기 15회 ',''):b)+' '+(+n)+'회 · '+(d?(+d+1)+'단계 받아쓰기':'1단계 문제'),r})}
  rows.sort((a,b)=>a.r.date<b.r.date?1:-1);
  modal(`<h3 style="margin-top:0">선생님 메뉴</h3>
  <label class="f">문제마다 들을 수 있는 횟수 (0 = 무제한)<input class="t" id="pl" type="number" min="0" max="9" value="${t.plays}"></label>
+ <label class="f">받아쓰기(2·3단계)에서 문제마다 들을 수 있는 횟수 (0 = 무제한)<input class="t" id="dp" type="number" min="0" max="9" value="${t.dplays}"></label>
  <label class="f">통과 점수<input class="t" id="ps" type="number" min="0" max="100" value="${t.pass}"></label>
  <label class="f">새 비밀번호<input class="t" id="np" value="${esc(t.pin)}"></label>
  <div class="row"><button class="btn main" id="sv">저장</button><button class="btn" id="cx">닫기</button></div>
  <h3>학생 기록 (최근 순)</h3>${rows.length?`<div class="tbl"><table><thead><tr><th>이름</th><th>시험</th><th>날짜</th><th class="num">점수</th></tr></thead><tbody>${rows.slice(0,60).map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.t)}</td><td>${esc(x.r.date)}</td><td class="num">${x.r.score}점</td></tr>`).join('')}</tbody></table></div>`:'<p class="mute">아직 본 시험이 없어요.</p>'}
  ${stu()?`<p style="margin-top:16px"><button class="btn ghost" id="ds">이 학생(${esc(stu().name)}) 삭제</button></p>`:''}`,()=>{
   $('#cx').onclick=closeModal;
-  $('#sv').onclick=()=>{t.plays=Math.max(0,Math.min(9,+$('#pl').value||0));t.pass=Math.max(0,Math.min(100,+$('#ps').value||0));t.pin=$('#np').value.trim()||t.pin;save();closeModal();if(view.name!=='test')route()};
+  $('#sv').onclick=()=>{t.plays=Math.max(0,Math.min(9,+$('#pl').value||0));t.pass=Math.max(0,Math.min(100,+$('#ps').value||0));t.dplays=Math.max(0,Math.min(9,+$('#dp').value||0));t.pin=$('#np').value.trim()||t.pin;save();closeModal();if(!['test','dict'].includes(view.name))route()};
   if($('#ds')){let sure=false;$('#ds').onclick=e=>{if(!sure){sure=true;e.target.textContent='한 번 더 누르면 학생 삭제';return}S.students=S.students.filter(x=>x!==stu());S.cur=null;save();closeModal();go({name:'students'})}}})}
 
 route();

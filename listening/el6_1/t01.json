@@ -11,7 +11,8 @@
    "audio": "audio/t01_01.mp3",
    "ans": 1,
    "script": "① G: I like to ride a bike.\n② G: I like to read books.\n③ G: I like to cook dinner.\n④ G: I like to play the piano.",
-   "img": "img/t01_01.jpg"
+   "img": "img/t01_01.jpg",
+   "dict": "① G: I like to [ride] a [bike].\n② G: I like to [read] books.\n③ G: I like to [cook] [dinner].\n④ G: I like to play the [piano]."
   },
   {
    "n": 2,
@@ -20,7 +21,8 @@
    "audio": "audio/t01_02.mp3",
    "ans": 4,
    "script": "B: What do you want to be in the future?\nG:\n① My father is a doctor.\n② I like painting pictures.\n③ I am a sixth-grade student.\n④ I want to be a famous artist.",
-   "img": "img/t01_02.jpg"
+   "img": "img/t01_02.jpg",
+   "dict": "B: What do you want to be in the [future]?\nG:\n① My [father] is a doctor.\n② I like [painting] pictures.\n③ I am a [sixth]-grade student.\n④ I want to be a [famous] [artist]."
   },
   {
    "n": 3,
@@ -34,7 +36,8 @@
     "도시락",
     "우산",
     "모자"
-   ]
+   ],
+   "dict": "W: [Whose] [backpack] is this?\nB: It’s [mine].\nW: Is this your [lunch] box, too?\nB: No, it’s not mine."
   },
   {
    "n": 4,
@@ -48,7 +51,8 @@
     "남자: 할머니댁 방문 · 여자: 테니스 강습",
     "남자: 제주도 여행 · 여자: 바이올린 연습",
     "남자: 할머니댁 방문 · 여자: 바이올린 연습"
-   ]
+   ],
+   "dict": "G: What will you do this summer [vacation]?\nB: I will [travel] to Jeju Island with my [family]. How about you?\nG: I will take a [tennis] [lesson] at the sports center.\nB: That sounds [great]."
   },
   {
    "n": 5,
@@ -62,7 +66,8 @@
     "상자 버리기",
     "바닥 쓸기",
     "책장 정리하기"
-   ]
+   ],
+   "dict": "G: Our classroom is so [dirty]. Let’s [clean] our classroom.\nB: What part do you [want] to do?\nG: I want to clean the [windows]. How about you?\nB: I want to [throw] the [boxes] away."
   },
   {
    "n": 6,
@@ -71,7 +76,8 @@
    "audio": "audio/t01_06.mp3",
    "ans": 3,
    "script": "① G: I met my friends at one o’clock.\n② G: We had lunch at one thirty.\n③ G: We watched a movie at two p.m.\n④ G: I got home around four thirty.",
-   "img": "img/t01_06.jpg"
+   "img": "img/t01_06.jpg",
+   "dict": "① G: I [met] my friends at one o’clock.\n② G: We had [lunch] at one [thirty].\n③ G: We [watched] a [movie] at two p.m.\n④ G: I got [home] around [four] thirty."
   },
   {
    "n": 7,
@@ -80,7 +86,8 @@
    "audio": "audio/t01_07.mp3",
    "ans": 2,
    "script": "W: Dinner is ready, Jimin. Please come to the table.\nB: Okay! I’m coming now.\nW: Turn off the light in your room before you come down.\nB: Okay, Mom.",
-   "img": "img/t01_07.jpg"
+   "img": "img/t01_07.jpg",
+   "dict": "W: [Dinner] is [ready], Jimin. Please come to the [table].\nB: Okay! I’m [coming] now.\nW: [Turn] off the [light] in your room [before] you come down.\nB: Okay, Mom."
   },
   {
    "n": 8,
@@ -88,7 +95,8 @@
    "kind": "listen",
    "audio": "audio/t01_08.mp3",
    "ans": 2,
-   "script": "① G: How much is this blue notebook on the shelf?\nB: I usually do my homework after dinner.\n② G: How much is this blue pen?\nB: It’s seven hundred won.\n③ G: How much are these scissors on the desk?\nB: I’m from China, but I live here now.\n④ G: How much are these pencils in the box?\nB: Today is Monday, not Tuesday."
+   "script": "① G: How much is this blue notebook on the shelf?\nB: I usually do my homework after dinner.\n② G: How much is this blue pen?\nB: It’s seven hundred won.\n③ G: How much are these scissors on the desk?\nB: I’m from China, but I live here now.\n④ G: How much are these pencils in the box?\nB: Today is Monday, not Tuesday.",
+   "dict": "① G: How [much] is this blue [notebook] on the shelf?\nB: I [usually] do my homework after dinner.\n② G: How much is this blue [pen]?\nB: It’s [seven] [hundred] won.\n③ G: How much are these [scissors] on the desk?\nB: I’m from [China], but I live here now.\n④ G: How much are these [pencils] in the box?\nB: Today is [Monday], not Tuesday."
   },
   {
    "n": 9,
@@ -102,7 +110,8 @@
     "피아노 배우기",
     "농구하기",
     "태권도 배우기"
-   ]
+   ],
+   "dict": "G: What do you do [after] [school]?\nB: I play [basketball] with my friends. Why don’t you come and [join] our game today?\nG: That sounds [fun], but I have a [piano] lesson today.\nB: Okay, maybe [next] time."
   },
   {
    "n": 10,
@@ -111,7 +120,8 @@
    "audio": "audio/t01_10.mp3",
    "ans": 2,
    "script": "G: Wow, you run very fast!\nB: Thanks.\nG: How can you run so fast? Do you run every day?\nB: Yes. I run in the park every morning. Running makes me feel energetic.\nG: That’s awesome! I like painting because I can express my feelings. It gives me happiness.",
-   "img": "img/t01_10.jpg"
+   "img": "img/t01_10.jpg",
+   "dict": "G: Wow, you run very [fast]!\nB: Thanks.\nG: How can you run so fast? Do you run [every] day?\nB: Yes. I run in the [park] every [morning]. Running makes me feel [energetic].\nG: That’s awesome! I like [painting] because I can [express] my [feelings]. It gives me happiness."
   },
   {
    "n": 11,
@@ -120,7 +130,8 @@
    "audio": "audio/t01_11.mp3",
    "ans": 1,
    "script": "① B: Let’s play soccer on the playground.\nG: That sounds fun!\n② B: What is your favorite color?\nG: I like blue because it makes me feel happy.\n③ B: What did you eat today?\nG: I ate a sandwich for lunch.\n④ B: Where is your mom?\nG: She is at home and making some cookies.",
-   "img": "img/t01_11.jpg"
+   "img": "img/t01_11.jpg",
+   "dict": "① B: Let’s play [soccer] on the [playground].\nG: That sounds fun!\n② B: What is your [favorite] [color]?\nG: I like blue [because] it makes me feel [happy].\n③ B: What did you [eat] today?\nG: I ate a [sandwich] for lunch.\n④ B: [Where] is your mom?\nG: She is at home and [making] some [cookies]."
   },
   {
    "n": 12,
@@ -129,7 +140,8 @@
    "audio": "audio/t01_12.mp3",
    "ans": 3,
    "script": "G: Dad, can you play a board game with me now?\nM: I’m sorry, Yujin. I can’t play with you now. I’m fixing the broken chair.\nG: No problem. I’ll wait for you.",
-   "img": "img/t01_12.jpg"
+   "img": "img/t01_12.jpg",
+   "dict": "G: Dad, can you play a [board] [game] with me now?\nM: I’m [sorry], Yujin. I can’t play with you now. I’m [fixing] the [broken] [chair].\nG: No [problem]. I’ll [wait] for you."
   },
   {
    "n": 13,
@@ -138,7 +150,8 @@
    "audio": "audio/t01_13.mp3",
    "ans": 4,
    "script": "① W: Why were you late?\nB: I went to the nurse’s office.\n② W: Where is your classroom?\nB: It’s on the second floor.\n③ W: What did you do yesterday?\nB: I played soccer outside for two hours.\n④ W: Do you want some more?\nB: Yes, please. I’m so hungry.",
-   "img": "img/t01_13.jpg"
+   "img": "img/t01_13.jpg",
+   "dict": "① W: Why were you [late]?\nB: I went to the [nurse’s] [office].\n② W: Where is your [classroom]?\nB: It’s on the [second] [floor].\n③ W: What did you do [yesterday]?\nB: I [played] soccer [outside] for two hours.\n④ W: Do you want some [more]?\nB: Yes, please. I’m so [hungry]."
   },
   {
    "n": 14,
@@ -146,7 +159,8 @@
    "kind": "listen",
    "audio": "audio/t01_14.mp3",
    "ans": 3,
-   "script": "M: Somi, do you have time now?\nG: Yes, I do. What’s up, Dad?\nM: Can you help me clean the room before Mom comes home?\nG:\n① I like eating sweet apples.\n② Yesterday was a really fun day.\n③ Sure, I can. Let’s start right away.\n④ It’s on the desk in your bedroom."
+   "script": "M: Somi, do you have time now?\nG: Yes, I do. What’s up, Dad?\nM: Can you help me clean the room before Mom comes home?\nG:\n① I like eating sweet apples.\n② Yesterday was a really fun day.\n③ Sure, I can. Let’s start right away.\n④ It’s on the desk in your bedroom.",
+   "dict": "M: Somi, do you have [time] now?\nG: Yes, I do. What’s up, Dad?\nM: Can you [help] me clean the [room] before Mom comes [home]?\nG:\n① I like eating [sweet] apples.\n② [Yesterday] was a really fun day.\n③ Sure, I can. Let’s [start] right [away].\n④ It’s on the desk in your [bedroom]."
   },
   {
    "n": 15,
@@ -155,7 +169,8 @@
    "audio": "audio/t01_15.mp3",
    "ans": 1,
    "script": "B: Excuse me, where is the library?\nG: Go straight and turn left.\nB: Go straight and turn left?\nG: Yes, it will be on your right. It’s next to the school.\nB: Thank you.",
-   "img": "img/t01_15.jpg"
+   "img": "img/t01_15.jpg",
+   "dict": "B: Excuse me, where is the [library]?\nG: Go [straight] and [turn] [left].\nB: Go straight and turn left?\nG: Yes, it will be on your [right]. It’s [next] to the [school].\nB: Thank you."
   },
   {
    "n": 16,
@@ -164,7 +179,8 @@
    "audio": "audio/t01_16.mp3",
    "ans": 3,
    "script": "G: Look over there. He is my grandfather.\nB: Really? What does he look like?\nG: He is tall, and he looks very kind.\nB: I see. Is he wearing glasses?\nG: Yes, he is wearing round glasses.",
-   "img": "img/t01_16.jpg"
+   "img": "img/t01_16.jpg",
+   "dict": "G: [Look] over there. He is my [grandfather].\nB: Really? What does he [look] like?\nG: He is [tall], and he looks very [kind].\nB: I see. Is he [wearing] [glasses]?\nG: Yes, he is wearing [round] glasses."
   },
   {
    "n": 17,
@@ -173,7 +189,8 @@
    "audio": "audio/t01_17.mp3",
    "ans": 3,
    "script": "G: Can I open the window?\nB:\n① I open the door every day.\n② The window is blue and big.\n③ Yes, you can. It’s hot in here.\n④ I went home early yesterday.",
-   "img": "img/t01_17.jpg"
+   "img": "img/t01_17.jpg",
+   "dict": "G: Can I [open] the [window]?\nB:\n① I open the [door] every day.\n② The window is blue and [big].\n③ Yes, you can. It’s [hot] in here.\n④ I went home [early] yesterday."
   },
   {
    "n": 18,
@@ -182,7 +199,8 @@
    "audio": "audio/t01_18.mp3",
    "ans": 2,
    "script": "W: Hello. How can I help you today?\nB: Hi. I really like this jacket. How much is it?\nW: You’re lucky. It’s on sale –it was 40,000 won, but now it’s 20,000 won.\nB: Great. I’ll take it.",
-   "img": "img/t01_18.jpg"
+   "img": "img/t01_18.jpg",
+   "dict": "W: Hello. How can I [help] you today?\nB: Hi. I really like this [jacket]. How [much] is it?\nW: You’re [lucky]. It’s on [sale] –it was 40,000 won, but [now] it’s 20,000 won.\nB: Great. I’ll [take] it."
   },
   {
    "n": 19,
@@ -190,7 +208,8 @@
    "kind": "listen",
    "audio": "audio/t01_19.mp3",
    "ans": 3,
-   "script": "G: What are you doing after school today?\nB: I’m going to the library after school to study for the test.\nG: Oh, I have to study for the test, too.\nB:\n① I couldn’t go there yesterday.\n② I have piano lessons tomorrow.\n③ Do you want to come with me?\n④ I’m playing soccer with my friends."
+   "script": "G: What are you doing after school today?\nB: I’m going to the library after school to study for the test.\nG: Oh, I have to study for the test, too.\nB:\n① I couldn’t go there yesterday.\n② I have piano lessons tomorrow.\n③ Do you want to come with me?\n④ I’m playing soccer with my friends.",
+   "dict": "G: What are you doing after school today?\nB: I’m going to the [library] after school to [study] for the [test].\nG: Oh, I [have] to study for the test, too.\nB:\n① I [couldn’t] go there yesterday.\n② I have piano [lessons] [tomorrow].\n③ Do you want to [come] with me?\n④ I’m [playing] soccer with my [friends]."
   },
   {
    "n": 20,
@@ -204,7 +223,8 @@
     "음악실 – 피아노",
     "미술실 – 붓",
     "보건실 – 침대"
-   ]
+   ],
+   "dict": "G: This is the [music] [room].\nB: What’s in the music room?\nG: There is a piano in the [corner]. It’s very [big].\nB: That’s [cool]. Is there [anything] [else]?\nG: There are [many] [chairs] for [students], too."
   }
  ]
 }
