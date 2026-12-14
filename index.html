@@ -98,7 +98,7 @@ input.bl:focus{outline:none;background:color-mix(in srgb,var(--red) 14%,var(--ca
 </head>
 <body>
 <div class="wrap">
-<header class="top"><span class="logo" aria-hidden="true">L</span><h1>렉시콘 듣기<small>LEXICON ENGLISH</small></h1><span class="who" id="who"></span><button class="btn ghost small" id="teach">선생님</button></header>
+<header class="top"><span class="logo" aria-hidden="true">L</span><h1>렉시콘 듣기<small>LEXICON ENGLISH · 새 버전 3단계</small></h1><span class="who" id="who"></span><button class="btn ghost small" id="teach">선생님</button></header>
 <main id="app"><p class="mute">불러오는 중…</p></main>
 </div>
 <div id="modal"></div>
@@ -115,13 +115,15 @@ const NUM=['①','②','③','④'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const DEF={pin:'1234',plays:2,pass:80,dplays:0};
+const DEF={pin:'1234',plays:0,pass:80,dplays:0};
 // 3단계: 1단계 = 시험지 문제 풀기, 2단계 = 1~10번 빈칸 딕테이션, 3단계 = 11~20번 빈칸 딕테이션
 const PARTS={1:[1,10],2:[11,20]};
 const dkey=(k,p)=>k+'~d'+p; // 딕테이션 기록 이름 (예: el6_1/t01~d1)
 // 학생 목록은 단어 앱과 같은 모양({id,name}) — 나중에 두 앱을 합칠 때 그대로 옮길 수 있어요. 듣기 기록은 학생.listen 에 들어가요.
 let S={students:[],cur:null,set:{...DEF},t:0};
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r));S.set=Object.assign({...DEF},S.set)}catch(e){}
+// 2026-12-10: 듣기 횟수 기본값을 무제한(0)으로 바꿈 — 예전에 저장된 2번 제한도 한 번만 무제한으로 바꿔 줘요
+if(!S.set.v2){S.set.plays=0;S.set.v2=1;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 let docRef=null,saveTimer=null;
 function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
  if(docRef){clearTimeout(saveTimer);saveTimer=setTimeout(()=>{docRef.set({json:JSON.stringify(S)}).catch(()=>{})},600)}}
@@ -161,6 +163,11 @@ function player(src,cnt,limit,onPlay){ // cnt: {n} 들은 횟수(문제마다), 
 const app=$('#app');
 let view={name:'home'};
 function go(v){stopAudio();view=v;route();window.scrollTo(0,0)}
+// ── 시험·받아쓰기 도중 화면을 벗어나면(다른 앱·탭으로 가기, 화면 끄기) 그 단계를 처음부터 다시 해요
+let leftOut=false;
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){if(['test','dict'].includes(view.name)){leftOut=true;closeModal();go({name:view.name,book:view.book,n:view.n,part:view.part})}}
+ else if(leftOut){leftOut=false;modal(`<h3 style="margin-top:0">화면을 벗어났어요</h3><p>시험 중에 다른 화면으로 가면 <b>처음부터 다시</b> 해야 해요. 1번부터 다시 시작해요.</p><div class="row" style="margin-top:16px"><button class="btn main" id="ok">알겠어요</button></div>`,()=>{$('#ok').onclick=closeModal})}});
 function route(){const s=stu();$('#who').textContent=s?s.name+' 학생':'';
  if(!s&&view.name!=='students')view={name:'students'};
  ({students,home,stages,test,result,review,dict,dres}[view.name]||home)()}
@@ -174,7 +181,7 @@ function students(){app.innerHTML=`<h2>누가 시험을 보나요?</h2><p class=
 
 // ── 학생 홈: 교재별 회차
 function home(){const s=stu();
- app.innerHTML=`<h2>${esc(s.name)}의 듣기 시험</h2><p class="mute">풀고 싶은 회차를 눌러요. 문제마다 소리를 ${S.set.plays?S.set.plays+'번까지':'몇 번이든'} 들을 수 있어요.</p>
+ app.innerHTML=`<h2>${esc(s.name)}의 듣기 시험</h2><p class="mute">풀고 싶은 회차를 눌러요. 문제마다 소리를 ${S.set.plays?S.set.plays+'번까지':'몇 번이든'} 들을 수 있어요. 시험 중에 다른 화면으로 가면 처음부터 다시 해야 해요.</p>
  ${BOOKS.map(b=>`<h3>${esc(b.name)}</h3><div class="tests">${Array.from({length:b.tests},(_,i)=>{const n=i+1,k=b.id+'/t'+String(n).padStart(2,'0'),on=b.ready.includes(n);const dn=[k,dkey(k,1),dkey(k,2)].filter(x=>recs(s,x).length).length;
   return `<button class="tcard ${dn===3?'done':''}" data-b="${b.id}" data-n="${n}" ${on?'':'disabled'}><b>${n}회</b><span>${!on?'준비 중':dn?`3단계 중 ${dn}단계 했어요`:'아직 안 봄'}</span></button>`}).join('')}</div>`).join('')}
  <div class="row" style="margin-top:22px"><button class="btn" id="sw">다른 사람</button></div>`;
